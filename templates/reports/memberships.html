@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>List of Active Memberships</h2>
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Membership Id</th><th>Name of Member</th><th>Contact Number</th>
+      <th>Contact Address</th><th>Aadhar Card No</th>
+      <th>Start Date</th><th>End Date</th><th>Status</th><th>Amount Pending(Fine)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.membership_no }}</td>
+      <td>{{ r.member_name }}</td>
+      <td>{{ r.contact_number or '' }}</td>
+      <td>{{ r.contact_address or '' }}</td>
+      <td>{{ r.aadhar_no or '' }}</td>
+      <td>{{ r.start_date }}</td>
+      <td>{{ r.end_date }}</td>
+      <td>{{ r.status }}</td>
+      <td>{{ pending.get(r.membership_no, 0) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

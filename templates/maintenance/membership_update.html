@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Update Membership</h2>
+<form method="post" class="form">
+  <label>Membership Number</label>
+  <input name="membership_no" placeholder="M0001" required>
+
+  <label>Start Date</label>
+  <input type="date" name="start_date">
+
+  <label>End Date</label>
+  <input type="date" name="end_date">
+
+  <label>Membership Extn</label>
+  <div class="radio">
+    <label><input type="radio" name="tenure" value="6" checked> 6 months</label>
+    <label><input type="radio" name="tenure" value="12"> 1 year</label>
+    <label><input type="radio" name="tenure" value="24"> 2 years</label>
+  </div>
+
+  <label>Membership Remove</label>
+  <div class="radio">
+    <label><input type="radio" name="action" value="extend" checked> Keep/Extend</label>
+    <label><input type="radio" name="action" value="remove"> Remove (inactivate)</label>
+  </div>
+
+  <div class="actions">
+    <a class="btn secondary" href="{{ url_for('cancel') }}">Cancel</a>
+    <button class="btn" type="submit">Confirm</button>
+  </div>
+</form>
+{% endblock %}

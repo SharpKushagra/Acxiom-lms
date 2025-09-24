@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center">You have successfully logged out.</h2>
+<div class="mt-4 text-center">
+  <a class="btn" href="{{ url_for('login', role='user') }}">Login</a>
+</div>
+{% endblock %}

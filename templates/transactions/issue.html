@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transactions – Book Issue</h2>
+<form method="post" class="card">
+  <label>Enter Book Name <input value="{{ item.title }}" disabled></label>
+  <label>Enter Author (auto) <input value="{{ item.author }}" disabled></label>
+  <label>Issue Date <input type="date" name="issue_date" value="{{ issue_date }}"></label>
+  <label>Return Date <input type="date" name="return_date" value="{{ return_date }}"></label>
+  <label>Remarks (Non-mandatory)<textarea name="remarks" rows="2"></textarea></label>
+  <div class="row">
+    <a class="btn secondary" href="{{ url_for('availability') }}">Cancel</a>
+    <button class="btn primary" type="submit">Confirm</button>
+  </div>
+</form>
+{% endblock %}

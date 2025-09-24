@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transactions – Pay Fine</h2>
+<form method="post" class="card">
+  <label>Enter Book Name <input value="{{ item.title }}" disabled></label>
+  <label>Enter Author <input value="{{ item.author }}" disabled></label>
+  <label>Serial No <input value="{{ item.serial_no }}" disabled></label>
+  <label>Issue Date <input value="{{ issue.issue_date }}" disabled></label>
+  <label>Return Date <input value="{{ issue.due_date }}" disabled></label>
+  <label>Actual Return Date <input value="{{ issue.actual_return_date }}" disabled></label>
+  <label>Fine Calculated (₹) <input value="{{ issue.fine_calculated }}" disabled></label>
+
+  <label class="inline">Fine Paid <input type="checkbox" name="fine_paid"></label>
+  <label>Remarks (Non-mandatory)<textarea name="remarks" rows="2"></textarea></label>
+
+  <div class="row">
+    <a class="btn secondary" href="{{ url_for('transactions_menu') }}">Cancel</a>
+    <button class="btn primary" type="submit">Confirm</button>
+  </div>
+</form>
+{% endblock %}

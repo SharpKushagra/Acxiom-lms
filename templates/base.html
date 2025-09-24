@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Acxiom Library Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</head>
+<body>
+<header class="topbar">
+  <nav>
+    <a href="{{ url_for('chart') }}">Chart</a>
+    {% if session.get('uid') %}
+      {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('maintenance_menu') }}">Maintenance</a>
+      {% endif %}
+      <a href="{{ url_for('reports_menu') }}">Reports</a>
+      <a href="{{ url_for('transactions_menu') }}">Transactions</a>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('logout') }}" class="logout">Log Out</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="container">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% if msgs %}
+      <ul class="flashes">
+        {% for cat,msg in msgs %}
+          <li class="{{cat}}">{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

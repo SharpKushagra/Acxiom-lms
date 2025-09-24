@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Overdue Returns</h2>
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Serial No Book</th><th>Name of Book</th><th>Membership Id</th>
+      <th>Date of Issue</th><th>Date of return</th><th>Fine Calculations</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.item.serial_no }}</td>
+      <td>{{ r.item.title }}</td>
+      <td>{{ r.membership_no or '' }}</td>
+      <td>{{ r.issue_date }}</td>
+      <td>{{ r.due_date }}</td>
+      <td>{{ r.fine_calculated }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

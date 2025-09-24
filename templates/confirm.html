@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center">{{ msg or "Transaction completed successfully." }}</h2>
+<div class="mt-4 text-center">
+  <a class="btn" href="{{ url_for('home') }}">Home</a>
+</div>
+{% endblock %}

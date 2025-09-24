@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Available Reports</h2>
+<ul class="menu">
+  <li><a href="{{ url_for('reports_books') }}">Master List of Books</a></li>
+  <li><a href="{{ url_for('reports_movies') }}">Master List of Movies</a></li>
+  <li><a href="{{ url_for('reports_memberships') }}">Master List of Memberships</a></li>
+  <li><a href="{{ url_for('reports_active') }}">Active Issues</a></li>
+  <li><a href="{{ url_for('reports_overdues') }}">Overdue returns</a></li>
+  <li><a href="{{ url_for('reports_issue_requests') }}">Pending Issue Requests</a></li>
+</ul>
+{% endblock %}

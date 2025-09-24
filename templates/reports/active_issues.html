@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Active Issues</h2>
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Serial No Book/Movie</th><th>Name of Book/Movie</th>
+      <th>Membership Id</th><th>Date of Issue</th><th>Date of return</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.item.serial_no }}</td>
+      <td>{{ r.item.title }}</td>
+      <td>{{ r.membership_no or '' }}</td>
+      <td>{{ r.issue_date }}</td>
+      <td>{{ r.due_date }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

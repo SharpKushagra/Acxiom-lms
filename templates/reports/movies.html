@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Master List of Movies</h2>
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Serial No</th><th>Name of Movie</th><th>Author Name</th>
+      <th>Category</th><th>Status</th><th>Cost</th><th>Procurement Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.serial_no }}</td>
+      <td>{{ r.title }}</td>
+      <td>{{ r.author }}</td>
+      <td>{{ r.category }}</td>
+      <td>{{ 'Available' if r.available else 'Issued' }}</td>
+      <td>{{ "%.2f"|format(r.cost or 0) }}</td>
+      <td>{{ r.procured_on or '' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

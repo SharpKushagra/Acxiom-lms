@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Update Book/Movie</h2>
+<form method="post" class="form">
+  <label>Type</label>
+  <div class="radio">
+    <label><input type="radio" name="type" value="BOOK" checked> Book</label>
+    <label><input type="radio" name="type" value="MOVIE"> Movie</label>
+  </div>
+
+  <label>Book/Movie Name (or leave empty and enter Serial No)</label>
+  <input name="title">
+
+  <label>Serial No</label>
+  <input name="serial">
+
+  <label>Status</label>
+  <select name="status" required>
+    <option value="AVAILABLE">Available</option>
+    <option value="ISSUED">Issued</option>
+  </select>
+
+  <label>Date</label>
+  <input type="date" name="procured_on" required>
+
+  <div class="actions">
+    <a class="btn secondary" href="{{ url_for('cancel') }}">Cancel</a>
+    <button class="btn" type="submit">Confirm</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Membership</h2>
+<form method="post" class="form">
+  <label>First Name</label>
+  <input name="first_name" required>
+
+  <label>Last Name</label>
+  <input name="last_name" required>
+
+  <label>Contact Name / Number</label>
+  <input name="contact_name" required>
+
+  <label>Contact Address</label>
+  <textarea name="contact_address" required></textarea>
+
+  <label>Aadhar Card No</label>
+  <input name="aadhar_no" required>
+
+  <label>Start Date</label>
+  <input type="date" name="start_date" required>
+
+  <label>Membership</label>
+  <div class="radio">
+    <label><input type="radio" name="tenure" value="6" checked> 6 months</label>
+    <label><input type="radio" name="tenure" value="12"> 1 year</label>
+    <label><input type="radio" name="tenure" value="24"> 2 years</label>
+  </div>
+
+  <div class="actions">
+    <a class="btn secondary" href="{{ url_for('cancel') }}">Cancel</a>
+    <button class="btn" type="submit">Confirm</button>
+  </div>
+</form>
+{% endblock %}

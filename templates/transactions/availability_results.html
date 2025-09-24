@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transactions – Book Availability</h2>
+<form method="post" action="{{ url_for('availability_select') }}">
+  <table class="grid">
+    <thead>
+      <tr><th>Book Name</th><th>Author Name</th><th>Serial Number</th><th>Available</th><th>Select to issue</th></tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.title }}</td>
+        <td>{{ r.author }}</td>
+        <td>{{ r.serial_no }}</td>
+        <td>{{ 'Y' if r.available else 'N' }}</td>
+        <td>{% if r.available %}<input type="radio" name="selected_item_id" value="{{ r.id }}">{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="row">
+    <a class="btn secondary" href="{{ url_for('availability') }}">Cancel</a>
+    <button class="btn primary" type="submit">Issue Selected</button>
+  </div>
+</form>
+{% endblock %}

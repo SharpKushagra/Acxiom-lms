@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>User Management – Add</h2>
+<form method="post" class="form">
+  <label>Name</label>
+  <input name="username" required>
+
+  <div class="radio">
+    <label><input type="checkbox" name="is_active" checked> Active</label>
+    <label><input type="checkbox" name="is_admin"> Admin</label>
+  </div>
+
+  <p class="muted">Password will be set to the username for demo.</p>
+
+  <div class="actions">
+    <a class="btn secondary" href="{{ url_for('cancel') }}">Cancel</a>
+    <button class="btn" type="submit">Confirm</button>
+  </div>
+</form>
+{% endblock %}

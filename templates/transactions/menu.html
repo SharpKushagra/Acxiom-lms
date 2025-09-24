@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transactions</h2>
+<ul class="menu">
+  <li><a href="{{ url_for('availability') }}">Is book available?</a></li>
+  <li><a href="{{ url_for('availability') }}">Issue book?</a></li>
+  <li><a href="{{ url_for('return_book') }}">Return book?</a></li>
+  <li><a href="{{ url_for('transactions_menu') }}#payfine-note">Pay Fine?</a></li>
+</ul>
+<p id="payfine-note"><b>Note:</b> Return confirmation takes you to Pay Fine page irrespective of fine.</p>
+{% endblock %}

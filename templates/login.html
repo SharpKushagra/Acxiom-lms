@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Library Management System – {{ 'Admin' if role=='admin' else 'User' }} Login</h2>
+<form method="post" class="card">
+  <label>User ID
+    <input name="username" required placeholder="{{ 'adm' if role=='admin' else 'user' }}">
+  </label>
+  <label>Password
+    <input type="password" name="password" required placeholder="{{ 'adm' if role=='admin' else 'user' }}">
+  </label>
+  <div class="row">
+    <a class="btn secondary" href="{{ url_for('root') }}">Cancel</a>
+    <button class="btn primary">Login</button>
+  </div>
+</form>
+{% endblock %}

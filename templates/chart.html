@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center">Application Flow (Chart)</h2>
+
+<div class="text-center mt-4">
+  <img src="{{ url_for('static', filename='images/chart.png') }}" 
+       alt="Application Flow Chart" 
+       style="max-width: 90%; height: auto; border: 1px solid #ccc; border-radius: 8px;">
+</div>
+
+<p class="text-center mt-4">
+  Admin: Maintenance, Reports, Transactions. <br>
+  User: Reports & Transactions.
+</p>
+{% endblock %}

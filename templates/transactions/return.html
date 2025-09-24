@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transactions – Return Book</h2>
+<form method="post" class="card">
+  <label>Serial No (Mandatory)
+    <select name="serial_no" required>
+      <option value="">-- Select --</option>
+      {% for val,label in serials %}
+        <option value="{{ val }}" {{ 'selected' if issue and issue.item.serial_no==val else '' }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  {% if issue %}
+    <label>Enter Book Name <input value="{{ issue.item.title }}" disabled></label>
+    <label>Enter Author <textarea disabled>{{ issue.item.author }}</textarea></label>
+    <label>Issue Date <input value="{{ issue.issue_date }}" disabled></label>
+    <label>Return Date (from issue) <input value="{{ issue.due_date }}" disabled></label>
+    <label>Actual Return Date <input type="date" name="actual_return_date"></label>
+  {% endif %}
+
+  <div class="row">
+    <button class="btn" name="action" value="load" formaction="{{ url_for('return_book') }}">Load</button>
+    <button class="btn primary" name="action" value="confirm">Confirm</button>
+  </div>
+</form>
+{% endblock %}

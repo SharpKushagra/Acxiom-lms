@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Issue Requests</h2>
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Membership Id</th><th>Name of Book/Movie</th>
+      <th>Requested Date</th><th>Request Fulfilled Date</th><th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.membership_no or '' }}</td>
+      <td>{{ r.item.title if r.item else '' }}</td>
+      <td>{{ r.requested_date }}</td>
+      <td>{{ r.fulfilled_date or '' }}</td>
+      <td>{{ r.status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

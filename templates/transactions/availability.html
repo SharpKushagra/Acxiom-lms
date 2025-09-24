@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transactions – Book Availability</h2>
+<form method="post" class="card">
+  <div class="row">
+    <label>Enter Book Name
+      <select name="title">
+        <option value="">-- Select --</option>
+        {% for t in titles %}<option value="{{t}}">{{t}}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Enter Author
+      <select name="author">
+        <option value="">-- Select --</option>
+        {% for a in authors %}<option value="{{a}}">{{a}}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <a class="btn secondary" href="{{ url_for('transactions_menu') }}">Back</a>
+    <button class="btn primary">Search</button>
+  </div>
+</form>
+{% endblock %}

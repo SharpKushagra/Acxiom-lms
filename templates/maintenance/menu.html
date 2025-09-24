@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Housekeeping</h2>
+<ul class="menu">
+  <li><a href="{{ url_for('maintenance_membership_add') }}">Membership – Add</a></li>
+  <li><a href="{{ url_for('maintenance_membership_update') }}">Membership – Update</a></li>
+  <li><a href="{{ url_for('maintenance_item_add') }}">Books/Movies – Add</a></li>
+  <li><a href="{{ url_for('maintenance_item_update') }}">Books/Movies – Update</a></li>
+  <li><a href="{{ url_for('maintenance_user_add') }}">User Management – Add</a></li>
+  <li><a href="{{ url_for('maintenance_user_update') }}">User Management – Update</a></li>
+</ul>
+{% endblock %}
